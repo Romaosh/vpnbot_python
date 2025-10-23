@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  bot:
+    build: .
+    container_name: service1-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist the SQLite database on the host
+      - ./bot.db:/app/bot.db
+    # No ports to expose; bot connects out to Telegram
+
